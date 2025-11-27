@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="b629a69f-13eb-4167-af8d-3e6f3ec93b93" >
+		<http:listener-connection host="localhost" port="8081" />
+	</http:listener-config>
+	<flow name="firstprojectFlow" doc:id="ebebbd8f-ce01-48a1-b024-8e1b3876531d" >
+		<http:listener doc:name="Listener" doc:id="9ed2bbc2-8f18-40aa-aec3-93af21b196d6" config-ref="HTTP_Listener_config" path="/first"/>
+		<set-payload value="#[payload]" doc:name="Set Payload" doc:id="2ef8f7ca-cbb2-4781-b440-53b230f1584d" />
+	</flow>
+</mule>
